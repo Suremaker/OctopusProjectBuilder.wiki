@@ -1,4 +1,5 @@
-﻿## Table of contents
+﻿# Configuration Manual v1.4.0.0
+## Table of contents
 
 1. [YamlDeploymentAction](#YamlDeploymentAction)
 2. [YamlDeploymentActionTemplate](#YamlDeploymentActionTemplate)
@@ -8,24 +9,30 @@
 6. [YamlEnvironment](#YamlEnvironment)
 7. [YamlLibraryVariableSet](#YamlLibraryVariableSet)
 8. [YamlLifecycle](#YamlLifecycle)
-9. [YamlNamedElement](#YamlNamedElement)
-10. [YamlOctopusModel](#YamlOctopusModel)
-11. [YamlPhase](#YamlPhase)
-12. [YamlProject](#YamlProject)
-13. [YamlProjectGroup](#YamlProjectGroup)
-14. [YamlProjectTemplate](#YamlProjectTemplate)
-15. [YamlProjectTrigger](#YamlProjectTrigger)
-16. [YamlProjectTriggerProperties](#YamlProjectTriggerProperties)
-17. [YamlPropertyValue](#YamlPropertyValue)
-18. [YamlRetentionPolicy](#YamlRetentionPolicy)
-19. [YamlTeam](#YamlTeam)
-20. [YamlTemplateReference](#YamlTemplateReference)
-21. [YamlTemplates](#YamlTemplates)
-22. [YamlUserRole](#YamlUserRole)
-23. [YamlVariable](#YamlVariable)
-24. [YamlVariablePrompt](#YamlVariablePrompt)
-25. [YamlVariableScope](#YamlVariableScope)
-26. [YamlVersioningStrategy](#YamlVersioningStrategy)
+9. [YamlMachineCleanupPolicy](#YamlMachineCleanupPolicy)
+10. [YamlMachineConnectivityPolicy](#YamlMachineConnectivityPolicy)
+11. [YamlMachineHealthCheckPolicy](#YamlMachineHealthCheckPolicy)
+12. [YamlMachineHealthCheckScriptPolicy](#YamlMachineHealthCheckScriptPolicy)
+13. [YamlMachinePolicy](#YamlMachinePolicy)
+14. [YamlMachineUpdatePolicy](#YamlMachineUpdatePolicy)
+15. [YamlNamedElement](#YamlNamedElement)
+16. [YamlOctopusModel](#YamlOctopusModel)
+17. [YamlPhase](#YamlPhase)
+18. [YamlProject](#YamlProject)
+19. [YamlProjectGroup](#YamlProjectGroup)
+20. [YamlProjectTemplate](#YamlProjectTemplate)
+21. [YamlProjectTrigger](#YamlProjectTrigger)
+22. [YamlProjectTriggerProperties](#YamlProjectTriggerProperties)
+23. [YamlPropertyValue](#YamlPropertyValue)
+24. [YamlRetentionPolicy](#YamlRetentionPolicy)
+25. [YamlTeam](#YamlTeam)
+26. [YamlTemplateReference](#YamlTemplateReference)
+27. [YamlTemplates](#YamlTemplates)
+28. [YamlUserRole](#YamlUserRole)
+29. [YamlVariable](#YamlVariable)
+30. [YamlVariablePrompt](#YamlVariablePrompt)
+31. [YamlVariableScope](#YamlVariableScope)
+32. [YamlVersioningStrategy](#YamlVersioningStrategy)
 
 To start with model root type, please see: [YamlOctopusModel](#YamlOctopusModel)
 ## Model description
@@ -130,19 +137,79 @@ Lifecycle model definition.
 |**ReleaseRetentionPolicy**|[YamlRetentionPolicy](#YamlRetentionPolicy)|Release retention policy, defining how long releases are being kept in Octopus. Default value: **null**. |
 |**Phases**|[YamlPhase](#YamlPhase)\[\]|List of deployment phases. Default value: **null**. |
 
-### <a name="YamlNamedElement"></a>9. YamlNamedElement
+### <a name="YamlMachineCleanupPolicy"></a>9. YamlMachineCleanupPolicy
+
+Machine cleanup policy.
+
+|Property|Type|Description|
+|--------|----|:----------|
+|**DeleteMachinesBehavior**|DeleteMachinesBehavior|Machine deletion behaviour. Possible values: **DoNotDelete**, **DeleteUnavailableMachines**, **Unspecified**. Default value: **-1**. |
+|**DeleteMachinesElapsedTimeSpan**|String|Time before machines are automatically deleted. The format is "hh:mm." Default value: **null**. |
+
+### <a name="YamlMachineConnectivityPolicy"></a>10. YamlMachineConnectivityPolicy
+
+Machine connectivity policy.
+
+|Property|Type|Description|
+|--------|----|:----------|
+|**ConnectivityBehavior**|MachineConnectivityBehavior|Connectivty behaviour. Possible values: **ExpectedToBeOnline**, **MayBeOfflineAndCanBeSkipped**, **Unspecified**. Default value: **-1**. |
+
+### <a name="YamlMachineHealthCheckPolicy"></a>11. YamlMachineHealthCheckPolicy
+
+Machine health check policy.
+
+|Property|Type|Description|
+|--------|----|:----------|
+|**HealthCheckInterval**|String|Time between health checks. The format is "hh:mm." Default value: **null**. |
+|**TentacleEndpoint**|[YamlMachineHealthCheckScriptPolicy](#YamlMachineHealthCheckScriptPolicy)|Tentacle health check script policy. Default value: **null**. |
+|**SshEndpoint**|[YamlMachineHealthCheckScriptPolicy](#YamlMachineHealthCheckScriptPolicy)|SSH health check script policy. Default value: **null**. |
+
+### <a name="YamlMachineHealthCheckScriptPolicy"></a>12. YamlMachineHealthCheckScriptPolicy
+
+Machine health check script policy.
+
+|Property|Type|Description|
+|--------|----|:----------|
+|**RunType**|MachineScriptPolicyRunType|Script policy run type. Possible values: **InheritFromDefault**, **Inline**, **Unspecified**. Default value: **-1**. |
+|**ScriptBody**|String|Scritp body. Default value: **null**. |
+
+### <a name="YamlMachinePolicy"></a>13. YamlMachinePolicy
+
+Machine Policy definition.
+
+|Property|Type|Description|
+|--------|----|:----------|
+|**Name**|String|Unique name. It can be used in other models to refer to this item. Default value: **null**. |
+|**RenamedFrom**|String|Indicates that resource should be renamed. If specified, the upload process will try first to find resource with actual **Name** and update it. If not found it would try to find one with **RenamedFrom** name and update it, including rename to actual name. Only if none of the resources are found, a new one will be created. Default value: **null**. |
+|**Description**|String|Resource description. Default value: **null**. |
+|**HealthCheckPolicy**|[YamlMachineHealthCheckPolicy](#YamlMachineHealthCheckPolicy)|Health check policy. Default value: **null**. |
+|**ConnectivityPolicy**|[YamlMachineConnectivityPolicy](#YamlMachineConnectivityPolicy)|Connectivity policy during health checks. Default value: **null**. |
+|**UpdatePolicy**|[YamlMachineUpdatePolicy](#YamlMachineUpdatePolicy)|Calamari and Tentacle update policy. Default value: **null**. |
+|**CleanupPolicy**|[YamlMachineCleanupPolicy](#YamlMachineCleanupPolicy)|Cleanup policy for unavailable machines. Default value: **null**. |
+
+### <a name="YamlMachineUpdatePolicy"></a>14. YamlMachineUpdatePolicy
+
+Machine update policy.
+
+|Property|Type|Description|
+|--------|----|:----------|
+|**CalamariUpdateBehavior**|CalamariUpdateBehavior|Calamari update behaviour. Possible values: **UpdateOnDeployment**, **UpdateOnNewMachine**, **UpdateAlways**, **Unspecified**. Default value: **-1**. |
+|**TentacleUpdateBehavior**|TentacleUpdateBehavior|Tentacle update behaviour. Possible values: **NeverUpdate**, **Update**, **Unspecified**. Default value: **-1**. |
+
+### <a name="YamlNamedElement"></a>15. YamlNamedElement
 
 |Property|Type|Description|
 |--------|----|:----------|
 |**Name**|String|Unique name. It can be used in other models to refer to this item. Default value: **null**. |
 |**RenamedFrom**|String|Indicates that resource should be renamed. If specified, the upload process will try first to find resource with actual **Name** and update it. If not found it would try to find one with **RenamedFrom** name and update it, including rename to actual name. Only if none of the resources are found, a new one will be created. Default value: **null**. |
 
-### <a name="YamlOctopusModel"></a>10. YamlOctopusModel
+### <a name="YamlOctopusModel"></a>16. YamlOctopusModel
 
 Octopus model root type.
 
 |Property|Type|Description|
 |--------|----|:----------|
+|**MachinePolicies**|[YamlMachinePolicy](#YamlMachinePolicy)\[\]|List of Machine Policies. Default value: **null**. |
 |**Environments**|[YamlEnvironment](#YamlEnvironment)\[\]|List of Project Groups. Default value: **null**. |
 |**ProjectGroups**|[YamlProjectGroup](#YamlProjectGroup)\[\]|List of Project Groups. Default value: **null**. |
 |**Projects**|[YamlProject](#YamlProject)\[\]|List of Projects. Default value: **null**. |
@@ -152,7 +219,7 @@ Octopus model root type.
 |**Teams**|[YamlTeam](#YamlTeam)\[\]|List of Teams. Default value: **null**. |
 |**Templates**|[YamlTemplates](#YamlTemplates)|Templates node allowing to define templates for other octopus model elements. Default value: **null**. |
 
-### <a name="YamlPhase"></a>11. YamlPhase
+### <a name="YamlPhase"></a>17. YamlPhase
 
 Lifecycle deployment Phase definition.
 
@@ -166,7 +233,7 @@ Lifecycle deployment Phase definition.
 |**AutomaticDeploymentTargetRefs**|String\[\]|List of environment references (based on name) where release is automatically deployed to. Default value: **null**. |
 |**OptionalDeploymentTargetRefs**|String\[\]|List of environment references (based on name) where release is manually deployed to. Default value: **null**. |
 
-### <a name="YamlProject"></a>12. YamlProject
+### <a name="YamlProject"></a>18. YamlProject
 
 Octopus Project model.
 
@@ -187,7 +254,7 @@ Octopus Project model.
 |**Variables**|[YamlVariable](#YamlVariable)\[\]|Project variables. Default value: **null**. |
 |**Triggers**|[YamlProjectTrigger](#YamlProjectTrigger)\[\]|Project triggers. Default value: **null**. |
 
-### <a name="YamlProjectGroup"></a>13. YamlProjectGroup
+### <a name="YamlProjectGroup"></a>19. YamlProjectGroup
 
 Project Group model.
 
@@ -197,7 +264,7 @@ Project Group model.
 |**RenamedFrom**|String|Indicates that resource should be renamed. If specified, the upload process will try first to find resource with actual **Name** and update it. If not found it would try to find one with **RenamedFrom** name and update it, including rename to actual name. Only if none of the resources are found, a new one will be created. Default value: **null**. |
 |**Description**|String|Resource description. Default value: **null**. |
 
-### <a name="YamlProjectTemplate"></a>14. YamlProjectTemplate
+### <a name="YamlProjectTemplate"></a>20. YamlProjectTemplate
 
 Project Template model definition.
 
@@ -220,7 +287,7 @@ Project Template model definition.
 |**Variables**|[YamlVariable](#YamlVariable)\[\]|Project variables. Default value: **null**. |
 |**Triggers**|[YamlProjectTrigger](#YamlProjectTrigger)\[\]|Project triggers. Default value: **null**. |
 
-### <a name="YamlProjectTrigger"></a>15. YamlProjectTrigger
+### <a name="YamlProjectTrigger"></a>21. YamlProjectTrigger
 
 Project Trigger definition.
 
@@ -230,7 +297,7 @@ Project Trigger definition.
 |**Type**|ProjectTriggerType|Trigger type. Possible values: **DeploymentTarget**. Default value: **DeploymentTarget**. |
 |**Properties**|[YamlProjectTriggerProperties](#YamlProjectTriggerProperties)|Trigger properties. Default value: **null**. |
 
-### <a name="YamlProjectTriggerProperties"></a>16. YamlProjectTriggerProperties
+### <a name="YamlProjectTriggerProperties"></a>22. YamlProjectTriggerProperties
 
 Project Trigger Properties definition.
 
@@ -240,7 +307,7 @@ Project Trigger Properties definition.
 |**EnvironmentRefs**|String\[\]|List of environment references. Default value: **null**. |
 |**RoleRefs**|String\[\]|List of Machine Role references (based on the name). No roles means all. Default value: **null**. |
 
-### <a name="YamlPropertyValue"></a>17. YamlPropertyValue
+### <a name="YamlPropertyValue"></a>23. YamlPropertyValue
 
 Property Value definition.
 
@@ -250,7 +317,7 @@ Property Value definition.
 |**Value**|String|Property value. Default value: **null**. |
 |**IsSensitive**|Boolean|Should Octopus store this property value in encrypted format? \(Please note that at this moment the sensitive values have to be stored in plain text in yaml definition.\) Default value: **False**. |
 
-### <a name="YamlRetentionPolicy"></a>18. YamlRetentionPolicy
+### <a name="YamlRetentionPolicy"></a>24. YamlRetentionPolicy
 
 Retention policy definition.
 
@@ -259,7 +326,7 @@ Retention policy definition.
 |**QuantityToKeep**|Int32|Quantity to keep, where 0 means **all**. Default value: **0**. |
 |**Unit**|RetentionUnit|Retention unit type. Possible values: **Days**, **Items**. Default value: **Days**. |
 
-### <a name="YamlTeam"></a>19. YamlTeam
+### <a name="YamlTeam"></a>25. YamlTeam
 
 Team definition.
 
@@ -273,7 +340,7 @@ Team definition.
 |**ProjectRefs**|String\[\]|List of project references. Default value: **null**. |
 |**EnvironmentRefs**|String\[\]|List of environment references. Default value: **null**. |
 
-### <a name="YamlTemplateReference"></a>20. YamlTemplateReference
+### <a name="YamlTemplateReference"></a>26. YamlTemplateReference
 
 Template reference definition.
 
@@ -282,7 +349,7 @@ Template reference definition.
 |**Name**|String|The template name that given resource bases on. Default value: **null**. |
 |**Arguments**|Dictionary<String, String>|The dictionary of template parameters-values. The specified arguments have to correspond to the parameter list in template definition. Default value: **null**. |
 
-### <a name="YamlTemplates"></a>21. YamlTemplates
+### <a name="YamlTemplates"></a>27. YamlTemplates
 
 Templates model definition.
 
@@ -321,7 +388,7 @@ the property value `"${packageId} ver ${packageVersion}"` would be updated to `"
 |**DeploymentSteps**|[YamlDeploymentStepTemplate](#YamlDeploymentStepTemplate)\[\]|List of Deployment Step templates Default value: **null**. |
 |**Projects**|[YamlProjectTemplate](#YamlProjectTemplate)\[\]|List of Project templates Default value: **null**. |
 
-### <a name="YamlUserRole"></a>22. YamlUserRole
+### <a name="YamlUserRole"></a>28. YamlUserRole
 
 User Role model definition allowing to define user role and permissions.
 
@@ -332,7 +399,7 @@ User Role model definition allowing to define user role and permissions.
 |**Description**|String|Resource description. Default value: **null**. |
 |**Permissions**|Permission\[\]|List of Permissions. Possible values: **None**, **AdministerSystem**, **ProjectEdit**, **ProjectView**, **ProjectCreate**, **ProjectDelete**, **ProcessView**, **ProcessEdit**, **VariableEdit**, **VariableEditUnscoped**, **VariableView**, **VariableViewUnscoped**, **ReleaseCreate**, **ReleaseView**, **ReleaseEdit**, **ReleaseDelete**, **DefectReport**, **DefectResolve**, **DeploymentCreate**, **DeploymentDelete**, **DeploymentView**, **EnvironmentView**, **EnvironmentCreate**, **EnvironmentEdit**, **EnvironmentDelete**, **MachineCreate**, **MachineEdit**, **MachineView**, **MachineDelete**, **ArtifactView**, **ArtifactCreate**, **ArtifactEdit**, **ArtifactDelete**, **FeedView**, **EventView**, **LibraryVariableSetView**, **LibraryVariableSetCreate**, **LibraryVariableSetEdit**, **LibraryVariableSetDelete**, **ProjectGroupView**, **ProjectGroupCreate**, **ProjectGroupEdit**, **ProjectGroupDelete**, **TeamCreate**, **TeamView**, **TeamEdit**, **TeamDelete**, **UserView**, **UserInvite**, **UserRoleView**, **UserRoleEdit**, **TaskView**, **TaskViewLog**, **TaskCreate**, **TaskCancel**, **InterruptionView**, **InterruptionSubmit**, **InterruptionViewSubmitResponsible**, **BuiltInFeedPush**, **BuiltInFeedAdminister**, **BuiltInFeedDownload**, **ActionTemplateView**, **ActionTemplateCreate**, **ActionTemplateEdit**, **ActionTemplateDelete**, **LifecycleCreate**, **LifecycleView**, **LifecycleEdit**, **LifecycleDelete**, **AccountView**, **AccountEdit**, **AccountCreate**, **AccountDelete**, **AuditView**, **TenantCreate**, **TenantEdit**, **TenantView**, **TenantDelete**, **TagSetCreate**, **TagSetEdit**, **TagSetDelete**, **MachinePolicyCreate**, **MachinePolicyView**, **MachinePolicyEdit**, **MachinePolicyDelete**, **ProxyCreate**, **ProxyView**, **ProxyEdit**, **ProxyDelete**. Default value: **null**. |
 
-### <a name="YamlVariable"></a>23. YamlVariable
+### <a name="YamlVariable"></a>29. YamlVariable
 
 Variable definition.
 
@@ -345,7 +412,7 @@ Variable definition.
 |**Scope**|[YamlVariableScope](#YamlVariableScope)|Variable scope, including roles, machines, environments, channels and actions. If none specified, variable will be always available in given context. Default value: **null**. |
 |**Prompt**|[YamlVariablePrompt](#YamlVariablePrompt)| Default value: **null**. |
 
-### <a name="YamlVariablePrompt"></a>24. YamlVariablePrompt
+### <a name="YamlVariablePrompt"></a>30. YamlVariablePrompt
 
 |Property|Type|Description|
 |--------|----|:----------|
@@ -353,7 +420,7 @@ Variable definition.
 |**Description**|String| Default value: **null**. |
 |**Required**|Boolean| Default value: **False**. |
 
-### <a name="YamlVariableScope"></a>25. YamlVariableScope
+### <a name="YamlVariableScope"></a>31. YamlVariableScope
 
 Variable scope definition. It can limit variable visibility to specific context. 
 The variable scope should be understood as `(role1 OR ...roleN) AND (machine1 OR ...machineN) AND (env1 OR envN) AND...` where if none resource references are defined of specific type \(like role or machine etc.\) then variable is available to all the resources of that type.
@@ -366,7 +433,7 @@ The variable scope should be understood as `(role1 OR ...roleN) AND (machine1 OR
 |**ChannelRefs**|String\[\]|List of Channel references (based on the name) where variable is applicable to. If none are specified, then variable is available to all of them. Default value: **null**. |
 |**ActionRefs**|String\[\]|List of Action references (based on the name) where variable is applicable to. If none are specified, then variable is available to all of them. The Action references can be only specified in Project variables (LibraryVariableSets does not support them). Default value: **null**. |
 
-### <a name="YamlVersioningStrategy"></a>26. YamlVersioningStrategy
+### <a name="YamlVersioningStrategy"></a>32. YamlVersioningStrategy
 
 Project versioning strategy.
 
