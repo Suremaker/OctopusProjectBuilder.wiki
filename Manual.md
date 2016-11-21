@@ -1,4 +1,4 @@
-﻿# Configuration Manual v1.4.0.0
+﻿# Configuration Manual v1.5.0.0
 ## Table of contents
 
 1. [YamlDeploymentAction](#YamlDeploymentAction)
@@ -144,7 +144,7 @@ Machine cleanup policy.
 |Property|Type|Description|
 |--------|----|:----------|
 |**DeleteMachinesBehavior**|DeleteMachinesBehavior|Machine deletion behaviour. Possible values: **DoNotDelete**, **DeleteUnavailableMachines**, **Unspecified**. Default value: **-1**. |
-|**DeleteMachinesElapsedTimeSpan**|String|Time before machines are automatically deleted. The format is "hh:mm." Default value: **null**. |
+|**DeleteMachinesElapsedTimeSpan**|String|Time before machines are automatically deleted. https://github.com/OctopusDeploy/Issues/issues/2938. Default value: **null**. |
 
 ### <a name="YamlMachineConnectivityPolicy"></a>10. YamlMachineConnectivityPolicy
 
@@ -160,7 +160,7 @@ Machine health check policy.
 
 |Property|Type|Description|
 |--------|----|:----------|
-|**HealthCheckInterval**|String|Time between health checks. The format is "hh:mm." Default value: **null**. |
+|**HealthCheckInterval**|String|Time between health checks. Default value: **null**. |
 |**TentacleEndpoint**|[YamlMachineHealthCheckScriptPolicy](#YamlMachineHealthCheckScriptPolicy)|Tentacle health check script policy. Default value: **null**. |
 |**SshEndpoint**|[YamlMachineHealthCheckScriptPolicy](#YamlMachineHealthCheckScriptPolicy)|SSH health check script policy. Default value: **null**. |
 
