@@ -1,4 +1,4 @@
-﻿# Configuration Manual v1.5.0.0
+﻿# Configuration Manual v1.5.1.0
 ## Table of contents
 
 1. [YamlDeploymentAction](#YamlDeploymentAction)
