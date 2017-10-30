@@ -1,4 +1,4 @@
-﻿# Configuration Manual v1.5.1.0
+﻿# Configuration Manual v1.6.0.0
 ## Table of contents
 
 1. [YamlDeploymentAction](#YamlDeploymentAction)
@@ -24,15 +24,18 @@
 21. [YamlProjectTrigger](#YamlProjectTrigger)
 22. [YamlProjectTriggerProperties](#YamlProjectTriggerProperties)
 23. [YamlPropertyValue](#YamlPropertyValue)
-24. [YamlRetentionPolicy](#YamlRetentionPolicy)
-25. [YamlTeam](#YamlTeam)
-26. [YamlTemplateReference](#YamlTemplateReference)
-27. [YamlTemplates](#YamlTemplates)
-28. [YamlUserRole](#YamlUserRole)
-29. [YamlVariable](#YamlVariable)
-30. [YamlVariablePrompt](#YamlVariablePrompt)
-31. [YamlVariableScope](#YamlVariableScope)
-32. [YamlVersioningStrategy](#YamlVersioningStrategy)
+24. [YamlPropertyValues](#YamlPropertyValues)
+25. [YamlRetentionPolicy](#YamlRetentionPolicy)
+26. [YamlTagSet](#YamlTagSet)
+27. [YamlTeam](#YamlTeam)
+28. [YamlTemplateReference](#YamlTemplateReference)
+29. [YamlTemplates](#YamlTemplates)
+30. [YamlTenant](#YamlTenant)
+31. [YamlUserRole](#YamlUserRole)
+32. [YamlVariable](#YamlVariable)
+33. [YamlVariablePrompt](#YamlVariablePrompt)
+34. [YamlVariableScope](#YamlVariableScope)
+35. [YamlVersioningStrategy](#YamlVersioningStrategy)
 
 To start with model root type, please see: [YamlOctopusModel](#YamlOctopusModel)
 ## Model description
@@ -217,6 +220,8 @@ Octopus model root type.
 |**LibraryVariableSets**|[YamlLibraryVariableSet](#YamlLibraryVariableSet)\[\]|List of Library Variable Sets (including Script modules). Default value: **null**. |
 |**UserRoles**|[YamlUserRole](#YamlUserRole)\[\]|List of User Roles. Default value: **null**. |
 |**Teams**|[YamlTeam](#YamlTeam)\[\]|List of Teams. Default value: **null**. |
+|**Tenants**|[YamlTenant](#YamlTenant)\[\]|List of tenants. Default value: **null**. |
+|**TagSets**|[YamlTagSet](#YamlTagSet)\[\]|List of tagsets Default value: **null**. |
 |**Templates**|[YamlTemplates](#YamlTemplates)|Templates node allowing to define templates for other octopus model elements. Default value: **null**. |
 
 ### <a name="YamlPhase"></a>17. YamlPhase
@@ -251,6 +256,7 @@ Octopus Project model.
 |**DefaultToSkipIfAlreadyInstalled**|Boolean|Skips package deployment and installation if it is already installed. Default value: **False**. |
 |**VersioningStrategy**|[YamlVersioningStrategy](#YamlVersioningStrategy)|Versioning strategy. Default value: **null**. |
 |**DeploymentProcess**|[YamlDeploymentProcess](#YamlDeploymentProcess)|Deployment process definition. Default value: **null**. |
+|**TenantedDeploymentMode**|String|Project tenanted deployment mode Default value: **null**. |
 |**Variables**|[YamlVariable](#YamlVariable)\[\]|Project variables. Default value: **null**. |
 |**Triggers**|[YamlProjectTrigger](#YamlProjectTrigger)\[\]|Project triggers. Default value: **null**. |
 
@@ -284,6 +290,7 @@ Project Template model definition.
 |**DefaultToSkipIfAlreadyInstalled**|Boolean|Skips package deployment and installation if it is already installed. Default value: **False**. |
 |**VersioningStrategy**|[YamlVersioningStrategy](#YamlVersioningStrategy)|Versioning strategy. Default value: **null**. |
 |**DeploymentProcess**|[YamlDeploymentProcess](#YamlDeploymentProcess)|Deployment process definition. Default value: **null**. |
+|**TenantedDeploymentMode**|String|Project tenanted deployment mode Default value: **null**. |
 |**Variables**|[YamlVariable](#YamlVariable)\[\]|Project variables. Default value: **null**. |
 |**Triggers**|[YamlProjectTrigger](#YamlProjectTrigger)\[\]|Project triggers. Default value: **null**. |
 
@@ -317,7 +324,17 @@ Property Value definition.
 |**Value**|String|Property value. Default value: **null**. |
 |**IsSensitive**|Boolean|Should Octopus store this property value in encrypted format? \(Please note that at this moment the sensitive values have to be stored in plain text in yaml definition.\) Default value: **False**. |
 
-### <a name="YamlRetentionPolicy"></a>24. YamlRetentionPolicy
+### <a name="YamlPropertyValues"></a>24. YamlPropertyValues
+
+Property Value definition.
+
+|Property|Type|Description|
+|--------|----|:----------|
+|**Key**|String|Unique property key. Default value: **null**. |
+|**Values**|String\[\]|Property value. Default value: **null**. |
+|**IsSensitive**|Boolean|Should Octopus store this property value in encrypted format? \(Please note that at this moment the sensitive values have to be stored in plain text in yaml definition.\) Default value: **False**. |
+
+### <a name="YamlRetentionPolicy"></a>25. YamlRetentionPolicy
 
 Retention policy definition.
 
@@ -326,7 +343,17 @@ Retention policy definition.
 |**QuantityToKeep**|Int32|Quantity to keep, where 0 means **all**. Default value: **0**. |
 |**Unit**|RetentionUnit|Retention unit type. Possible values: **Days**, **Items**. Default value: **Days**. |
 
-### <a name="YamlTeam"></a>25. YamlTeam
+### <a name="YamlTagSet"></a>26. YamlTagSet
+
+TagSet model.
+
+|Property|Type|Description|
+|--------|----|:----------|
+|**Name**|String|Unique name. It can be used in other models to refer to this item. Default value: **null**. |
+|**RenamedFrom**|String|Indicates that resource should be renamed. If specified, the upload process will try first to find resource with actual **Name** and update it. If not found it would try to find one with **RenamedFrom** name and update it, including rename to actual name. Only if none of the resources are found, a new one will be created. Default value: **null**. |
+|**Tags**|String\[\]|List of tags Default value: **null**. |
+
+### <a name="YamlTeam"></a>27. YamlTeam
 
 Team definition.
 
@@ -340,7 +367,7 @@ Team definition.
 |**ProjectRefs**|String\[\]|List of project references. Default value: **null**. |
 |**EnvironmentRefs**|String\[\]|List of environment references. Default value: **null**. |
 
-### <a name="YamlTemplateReference"></a>26. YamlTemplateReference
+### <a name="YamlTemplateReference"></a>28. YamlTemplateReference
 
 Template reference definition.
 
@@ -349,7 +376,7 @@ Template reference definition.
 |**Name**|String|The template name that given resource bases on. Default value: **null**. |
 |**Arguments**|Dictionary<String, String>|The dictionary of template parameters-values. The specified arguments have to correspond to the parameter list in template definition. Default value: **null**. |
 
-### <a name="YamlTemplates"></a>27. YamlTemplates
+### <a name="YamlTemplates"></a>29. YamlTemplates
 
 Templates model definition.
 
@@ -388,7 +415,18 @@ the property value `"${packageId} ver ${packageVersion}"` would be updated to `"
 |**DeploymentSteps**|[YamlDeploymentStepTemplate](#YamlDeploymentStepTemplate)\[\]|List of Deployment Step templates Default value: **null**. |
 |**Projects**|[YamlProjectTemplate](#YamlProjectTemplate)\[\]|List of Project templates Default value: **null**. |
 
-### <a name="YamlUserRole"></a>28. YamlUserRole
+### <a name="YamlTenant"></a>30. YamlTenant
+
+Tenant model.
+
+|Property|Type|Description|
+|--------|----|:----------|
+|**Name**|String|Unique name. It can be used in other models to refer to this item. Default value: **null**. |
+|**RenamedFrom**|String|Indicates that resource should be renamed. If specified, the upload process will try first to find resource with actual **Name** and update it. If not found it would try to find one with **RenamedFrom** name and update it, including rename to actual name. Only if none of the resources are found, a new one will be created. Default value: **null**. |
+|**TenantTagRefs**|String\[\]|List of TenantTag references Default value: **null**. |
+|**ProjectEnvironmants**|[YamlPropertyValues](#YamlPropertyValues)\[\]|List of project environments Default value: **null**. |
+
+### <a name="YamlUserRole"></a>31. YamlUserRole
 
 User Role model definition allowing to define user role and permissions.
 
@@ -399,7 +437,7 @@ User Role model definition allowing to define user role and permissions.
 |**Description**|String|Resource description. Default value: **null**. |
 |**Permissions**|Permission\[\]|List of Permissions. Possible values: **None**, **AdministerSystem**, **ProjectEdit**, **ProjectView**, **ProjectCreate**, **ProjectDelete**, **ProcessView**, **ProcessEdit**, **VariableEdit**, **VariableEditUnscoped**, **VariableView**, **VariableViewUnscoped**, **ReleaseCreate**, **ReleaseView**, **ReleaseEdit**, **ReleaseDelete**, **DefectReport**, **DefectResolve**, **DeploymentCreate**, **DeploymentDelete**, **DeploymentView**, **EnvironmentView**, **EnvironmentCreate**, **EnvironmentEdit**, **EnvironmentDelete**, **MachineCreate**, **MachineEdit**, **MachineView**, **MachineDelete**, **ArtifactView**, **ArtifactCreate**, **ArtifactEdit**, **ArtifactDelete**, **FeedView**, **EventView**, **LibraryVariableSetView**, **LibraryVariableSetCreate**, **LibraryVariableSetEdit**, **LibraryVariableSetDelete**, **ProjectGroupView**, **ProjectGroupCreate**, **ProjectGroupEdit**, **ProjectGroupDelete**, **TeamCreate**, **TeamView**, **TeamEdit**, **TeamDelete**, **UserView**, **UserInvite**, **UserRoleView**, **UserRoleEdit**, **TaskView**, **TaskViewLog**, **TaskCreate**, **TaskCancel**, **InterruptionView**, **InterruptionSubmit**, **InterruptionViewSubmitResponsible**, **BuiltInFeedPush**, **BuiltInFeedAdminister**, **BuiltInFeedDownload**, **ActionTemplateView**, **ActionTemplateCreate**, **ActionTemplateEdit**, **ActionTemplateDelete**, **LifecycleCreate**, **LifecycleView**, **LifecycleEdit**, **LifecycleDelete**, **AccountView**, **AccountEdit**, **AccountCreate**, **AccountDelete**, **AuditView**, **TenantCreate**, **TenantEdit**, **TenantView**, **TenantDelete**, **TagSetCreate**, **TagSetEdit**, **TagSetDelete**, **MachinePolicyCreate**, **MachinePolicyView**, **MachinePolicyEdit**, **MachinePolicyDelete**, **ProxyCreate**, **ProxyView**, **ProxyEdit**, **ProxyDelete**. Default value: **null**. |
 
-### <a name="YamlVariable"></a>29. YamlVariable
+### <a name="YamlVariable"></a>32. YamlVariable
 
 Variable definition.
 
@@ -412,7 +450,7 @@ Variable definition.
 |**Scope**|[YamlVariableScope](#YamlVariableScope)|Variable scope, including roles, machines, environments, channels and actions. If none specified, variable will be always available in given context. Default value: **null**. |
 |**Prompt**|[YamlVariablePrompt](#YamlVariablePrompt)| Default value: **null**. |
 
-### <a name="YamlVariablePrompt"></a>30. YamlVariablePrompt
+### <a name="YamlVariablePrompt"></a>33. YamlVariablePrompt
 
 |Property|Type|Description|
 |--------|----|:----------|
@@ -420,7 +458,7 @@ Variable definition.
 |**Description**|String| Default value: **null**. |
 |**Required**|Boolean| Default value: **False**. |
 
-### <a name="YamlVariableScope"></a>31. YamlVariableScope
+### <a name="YamlVariableScope"></a>34. YamlVariableScope
 
 Variable scope definition. It can limit variable visibility to specific context. 
 The variable scope should be understood as `(role1 OR ...roleN) AND (machine1 OR ...machineN) AND (env1 OR envN) AND...` where if none resource references are defined of specific type \(like role or machine etc.\) then variable is available to all the resources of that type.
@@ -432,8 +470,9 @@ The variable scope should be understood as `(role1 OR ...roleN) AND (machine1 OR
 |**EnvironmentRefs**|String\[\]|List of Environment references (based on the name) where variable is applicable to. If none are specified, then variable is available to all of them. Default value: **null**. |
 |**ChannelRefs**|String\[\]|List of Channel references (based on the name) where variable is applicable to. If none are specified, then variable is available to all of them. Default value: **null**. |
 |**ActionRefs**|String\[\]|List of Action references (based on the name) where variable is applicable to. If none are specified, then variable is available to all of them. The Action references can be only specified in Project variables (LibraryVariableSets does not support them). Default value: **null**. |
+|**TenantTagRefs**|String\[\]|List of TenantTags references (based on the name) where variable is applicable to. If none are specified, then variable is available to all of them. Default value: **null**. |
 
-### <a name="YamlVersioningStrategy"></a>32. YamlVersioningStrategy
+### <a name="YamlVersioningStrategy"></a>35. YamlVersioningStrategy
 
 Project versioning strategy.
 
