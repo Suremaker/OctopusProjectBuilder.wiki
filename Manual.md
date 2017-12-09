@@ -1,4 +1,4 @@
-﻿# Configuration Manual v1.6.0.0
+﻿# Configuration Manual v4.0.0.0
 ## Table of contents
 
 1. [YamlDeploymentAction](#YamlDeploymentAction)
@@ -22,20 +22,21 @@
 19. [YamlProjectGroup](#YamlProjectGroup)
 20. [YamlProjectTemplate](#YamlProjectTemplate)
 21. [YamlProjectTrigger](#YamlProjectTrigger)
-22. [YamlProjectTriggerProperties](#YamlProjectTriggerProperties)
-23. [YamlPropertyValue](#YamlPropertyValue)
-24. [YamlPropertyValues](#YamlPropertyValues)
-25. [YamlRetentionPolicy](#YamlRetentionPolicy)
-26. [YamlTagSet](#YamlTagSet)
-27. [YamlTeam](#YamlTeam)
-28. [YamlTemplateReference](#YamlTemplateReference)
-29. [YamlTemplates](#YamlTemplates)
-30. [YamlTenant](#YamlTenant)
-31. [YamlUserRole](#YamlUserRole)
-32. [YamlVariable](#YamlVariable)
-33. [YamlVariablePrompt](#YamlVariablePrompt)
-34. [YamlVariableScope](#YamlVariableScope)
-35. [YamlVersioningStrategy](#YamlVersioningStrategy)
+22. [YamlProjectTriggerAction](#YamlProjectTriggerAction)
+23. [YamlProjectTriggerFilter](#YamlProjectTriggerFilter)
+24. [YamlPropertyValue](#YamlPropertyValue)
+25. [YamlPropertyValues](#YamlPropertyValues)
+26. [YamlRetentionPolicy](#YamlRetentionPolicy)
+27. [YamlTagSet](#YamlTagSet)
+28. [YamlTeam](#YamlTeam)
+29. [YamlTemplateReference](#YamlTemplateReference)
+30. [YamlTemplates](#YamlTemplates)
+31. [YamlTenant](#YamlTenant)
+32. [YamlUserRole](#YamlUserRole)
+33. [YamlVariable](#YamlVariable)
+34. [YamlVariablePrompt](#YamlVariablePrompt)
+35. [YamlVariableScope](#YamlVariableScope)
+36. [YamlVersioningStrategy](#YamlVersioningStrategy)
 
 To start with model root type, please see: [YamlOctopusModel](#YamlOctopusModel)
 ## Model description
@@ -300,21 +301,31 @@ Project Trigger definition.
 
 |Property|Type|Description|
 |--------|----|:----------|
-|**Name**|String|Trigger name. Default value: **null**. |
-|**Type**|ProjectTriggerType|Trigger type. Possible values: **DeploymentTarget**. Default value: **DeploymentTarget**. |
-|**Properties**|[YamlProjectTriggerProperties](#YamlProjectTriggerProperties)|Trigger properties. Default value: **null**. |
+|**Name**|String|Unique name. It can be used in other models to refer to this item. Default value: **null**. |
+|**RenamedFrom**|String|Indicates that resource should be renamed. If specified, the upload process will try first to find resource with actual **Name** and update it. If not found it would try to find one with **RenamedFrom** name and update it, including rename to actual name. Only if none of the resources are found, a new one will be created. Default value: **null**. |
+|**Filter**|[YamlProjectTriggerFilter](#YamlProjectTriggerFilter)|Trigger Filter. Default value: **null**. |
+|**Action**|[YamlProjectTriggerAction](#YamlProjectTriggerAction)|Trigger Action. Default value: **null**. |
 
-### <a name="YamlProjectTriggerProperties"></a>22. YamlProjectTriggerProperties
+### <a name="YamlProjectTriggerAction"></a>22. YamlProjectTriggerAction
 
-Project Trigger Properties definition.
+Project Trigger Action definition.
 
 |Property|Type|Description|
 |--------|----|:----------|
-|**Events**|TriggerEventType\[\]|List of trigger events. Possible values: **NewDeploymentTargetBecomesAvailable**, **ExistingDeploymentTargetChangesState**. Default value: **null**. |
+|**ShouldRedeployWhenMachineHasBeenDeployedTo**|Boolean|Should redeploy when machine has been deployed to. Default value: **False**. |
+
+### <a name="YamlProjectTriggerFilter"></a>23. YamlProjectTriggerFilter
+
+Project Trigger Filter definition.
+
+|Property|Type|Description|
+|--------|----|:----------|
 |**EnvironmentRefs**|String\[\]|List of environment references. Default value: **null**. |
 |**RoleRefs**|String\[\]|List of Machine Role references (based on the name). No roles means all. Default value: **null**. |
+|**EventGroupRefs**|String\[\]|List of event group references. Default value: **null**. |
+|**EventCategoryRefs**|String\[\]|List of event category references. Default value: **null**. |
 
-### <a name="YamlPropertyValue"></a>23. YamlPropertyValue
+### <a name="YamlPropertyValue"></a>24. YamlPropertyValue
 
 Property Value definition.
 
@@ -324,7 +335,7 @@ Property Value definition.
 |**Value**|String|Property value. Default value: **null**. |
 |**IsSensitive**|Boolean|Should Octopus store this property value in encrypted format? \(Please note that at this moment the sensitive values have to be stored in plain text in yaml definition.\) Default value: **False**. |
 
-### <a name="YamlPropertyValues"></a>24. YamlPropertyValues
+### <a name="YamlPropertyValues"></a>25. YamlPropertyValues
 
 Property Value definition.
 
@@ -334,7 +345,7 @@ Property Value definition.
 |**Values**|String\[\]|Property value. Default value: **null**. |
 |**IsSensitive**|Boolean|Should Octopus store this property value in encrypted format? \(Please note that at this moment the sensitive values have to be stored in plain text in yaml definition.\) Default value: **False**. |
 
-### <a name="YamlRetentionPolicy"></a>25. YamlRetentionPolicy
+### <a name="YamlRetentionPolicy"></a>26. YamlRetentionPolicy
 
 Retention policy definition.
 
@@ -343,7 +354,7 @@ Retention policy definition.
 |**QuantityToKeep**|Int32|Quantity to keep, where 0 means **all**. Default value: **0**. |
 |**Unit**|RetentionUnit|Retention unit type. Possible values: **Days**, **Items**. Default value: **Days**. |
 
-### <a name="YamlTagSet"></a>26. YamlTagSet
+### <a name="YamlTagSet"></a>27. YamlTagSet
 
 TagSet model.
 
@@ -353,7 +364,7 @@ TagSet model.
 |**RenamedFrom**|String|Indicates that resource should be renamed. If specified, the upload process will try first to find resource with actual **Name** and update it. If not found it would try to find one with **RenamedFrom** name and update it, including rename to actual name. Only if none of the resources are found, a new one will be created. Default value: **null**. |
 |**Tags**|String\[\]|List of tags Default value: **null**. |
 
-### <a name="YamlTeam"></a>27. YamlTeam
+### <a name="YamlTeam"></a>28. YamlTeam
 
 Team definition.
 
@@ -367,7 +378,7 @@ Team definition.
 |**ProjectRefs**|String\[\]|List of project references. Default value: **null**. |
 |**EnvironmentRefs**|String\[\]|List of environment references. Default value: **null**. |
 
-### <a name="YamlTemplateReference"></a>28. YamlTemplateReference
+### <a name="YamlTemplateReference"></a>29. YamlTemplateReference
 
 Template reference definition.
 
@@ -376,7 +387,7 @@ Template reference definition.
 |**Name**|String|The template name that given resource bases on. Default value: **null**. |
 |**Arguments**|Dictionary<String, String>|The dictionary of template parameters-values. The specified arguments have to correspond to the parameter list in template definition. Default value: **null**. |
 
-### <a name="YamlTemplates"></a>29. YamlTemplates
+### <a name="YamlTemplates"></a>30. YamlTemplates
 
 Templates model definition.
 
@@ -415,7 +426,7 @@ the property value `"${packageId} ver ${packageVersion}"` would be updated to `"
 |**DeploymentSteps**|[YamlDeploymentStepTemplate](#YamlDeploymentStepTemplate)\[\]|List of Deployment Step templates Default value: **null**. |
 |**Projects**|[YamlProjectTemplate](#YamlProjectTemplate)\[\]|List of Project templates Default value: **null**. |
 
-### <a name="YamlTenant"></a>30. YamlTenant
+### <a name="YamlTenant"></a>31. YamlTenant
 
 Tenant model.
 
@@ -426,7 +437,7 @@ Tenant model.
 |**TenantTagRefs**|String\[\]|List of TenantTag references Default value: **null**. |
 |**ProjectEnvironmants**|[YamlPropertyValues](#YamlPropertyValues)\[\]|List of project environments Default value: **null**. |
 
-### <a name="YamlUserRole"></a>31. YamlUserRole
+### <a name="YamlUserRole"></a>32. YamlUserRole
 
 User Role model definition allowing to define user role and permissions.
 
@@ -437,7 +448,7 @@ User Role model definition allowing to define user role and permissions.
 |**Description**|String|Resource description. Default value: **null**. |
 |**Permissions**|Permission\[\]|List of Permissions. Possible values: **None**, **AdministerSystem**, **ProjectEdit**, **ProjectView**, **ProjectCreate**, **ProjectDelete**, **ProcessView**, **ProcessEdit**, **VariableEdit**, **VariableEditUnscoped**, **VariableView**, **VariableViewUnscoped**, **ReleaseCreate**, **ReleaseView**, **ReleaseEdit**, **ReleaseDelete**, **DefectReport**, **DefectResolve**, **DeploymentCreate**, **DeploymentDelete**, **DeploymentView**, **EnvironmentView**, **EnvironmentCreate**, **EnvironmentEdit**, **EnvironmentDelete**, **MachineCreate**, **MachineEdit**, **MachineView**, **MachineDelete**, **ArtifactView**, **ArtifactCreate**, **ArtifactEdit**, **ArtifactDelete**, **FeedView**, **EventView**, **LibraryVariableSetView**, **LibraryVariableSetCreate**, **LibraryVariableSetEdit**, **LibraryVariableSetDelete**, **ProjectGroupView**, **ProjectGroupCreate**, **ProjectGroupEdit**, **ProjectGroupDelete**, **TeamCreate**, **TeamView**, **TeamEdit**, **TeamDelete**, **UserView**, **UserInvite**, **UserRoleView**, **UserRoleEdit**, **TaskView**, **TaskViewLog**, **TaskCreate**, **TaskCancel**, **InterruptionView**, **InterruptionSubmit**, **InterruptionViewSubmitResponsible**, **BuiltInFeedPush**, **BuiltInFeedAdminister**, **BuiltInFeedDownload**, **ActionTemplateView**, **ActionTemplateCreate**, **ActionTemplateEdit**, **ActionTemplateDelete**, **LifecycleCreate**, **LifecycleView**, **LifecycleEdit**, **LifecycleDelete**, **AccountView**, **AccountEdit**, **AccountCreate**, **AccountDelete**, **AuditView**, **TenantCreate**, **TenantEdit**, **TenantView**, **TenantDelete**, **TagSetCreate**, **TagSetEdit**, **TagSetDelete**, **MachinePolicyCreate**, **MachinePolicyView**, **MachinePolicyEdit**, **MachinePolicyDelete**, **ProxyCreate**, **ProxyView**, **ProxyEdit**, **ProxyDelete**. Default value: **null**. |
 
-### <a name="YamlVariable"></a>32. YamlVariable
+### <a name="YamlVariable"></a>33. YamlVariable
 
 Variable definition.
 
@@ -450,7 +461,7 @@ Variable definition.
 |**Scope**|[YamlVariableScope](#YamlVariableScope)|Variable scope, including roles, machines, environments, channels and actions. If none specified, variable will be always available in given context. Default value: **null**. |
 |**Prompt**|[YamlVariablePrompt](#YamlVariablePrompt)| Default value: **null**. |
 
-### <a name="YamlVariablePrompt"></a>33. YamlVariablePrompt
+### <a name="YamlVariablePrompt"></a>34. YamlVariablePrompt
 
 |Property|Type|Description|
 |--------|----|:----------|
@@ -458,7 +469,7 @@ Variable definition.
 |**Description**|String| Default value: **null**. |
 |**Required**|Boolean| Default value: **False**. |
 
-### <a name="YamlVariableScope"></a>34. YamlVariableScope
+### <a name="YamlVariableScope"></a>35. YamlVariableScope
 
 Variable scope definition. It can limit variable visibility to specific context. 
 The variable scope should be understood as `(role1 OR ...roleN) AND (machine1 OR ...machineN) AND (env1 OR envN) AND...` where if none resource references are defined of specific type \(like role or machine etc.\) then variable is available to all the resources of that type.
@@ -472,7 +483,7 @@ The variable scope should be understood as `(role1 OR ...roleN) AND (machine1 OR
 |**ActionRefs**|String\[\]|List of Action references (based on the name) where variable is applicable to. If none are specified, then variable is available to all of them. The Action references can be only specified in Project variables (LibraryVariableSets does not support them). Default value: **null**. |
 |**TenantTagRefs**|String\[\]|List of TenantTags references (based on the name) where variable is applicable to. If none are specified, then variable is available to all of them. Default value: **null**. |
 
-### <a name="YamlVersioningStrategy"></a>35. YamlVersioningStrategy
+### <a name="YamlVersioningStrategy"></a>36. YamlVersioningStrategy
 
 Project versioning strategy.
 
